@@ -1,0 +1,41 @@
+<template>
+    <lightning-card variant="Narrow" title={labels.titlelabel} icon-name="standard:file">
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading" size="small" variant="brand"></lightning-spinner>
+        </template>
+        <template if:true={isValidate}>
+            {message}
+        </template>
+        <template if:false={isValidate}>
+
+            <lightning-button if:true={showsync} title="Content Sync" icon-name="utility:sync"
+                onclick={handleSync} slot="actions">
+            </lightning-button>
+            <div class="slds-var-p-around_small">
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-4" if:true={showFilters}>
+                        <lightning-input if:true={showFilters} type="search" variant="standard" name="Title"
+                            label={labels.fileTitlelabel} onkeydown={handleSearch}>
+                        </lightning-input>
+                    </div>
+                    <div style="padding:2em;"></div>
+                    <div class="slds-col slds-size_1-of-4" if:true={showFilters}>
+                        <lightning-input if:true={showFilters} type="search" variant="standard" name="Created By"
+                            label={labels.createdBylabel} onchange={handleSearch}>\
+                        </lightning-input>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-var-p-around_small files-table" style="text-align: center;">
+                <lightning-datatable class="lwc-relatedFiles-pele" key-field="id" data={dataList} hide-checkbox-column columns={columnsList}
+                    onrowaction={handleRowAction}>
+                </lightning-datatable>
+            </div>
+            <template if:true={isShowPopUp}>
+                <c-pop-up-comp title={title} message={message} confirm-label='Yes' cancel-label='No'
+                    visible={isShowPopUp} original-message={originalMessage} name={name} onclick={handleClickFromPopUp}
+                    is-confirm-buttons={isConfirmButtons} is-close-buttons={isCloseButtons}></c-pop-up-comp>
+            </template>
+        </template>
+    </lightning-card>
+</template>

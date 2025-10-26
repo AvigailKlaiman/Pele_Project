@@ -1,0 +1,17 @@
+.child{
+    display: inline-block;
+    padding-left: 4px;
+}
+.error{
+    padding-left: 4px;
+    display: inline-block;
+}
+.errorMessage{
+    padding-left: 4px;
+    color: red;
+    font-size: larger;
+    display: inline-block;   
+}
+.required{
+    color: red;
+}

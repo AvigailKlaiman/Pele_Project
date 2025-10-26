@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>51.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__AppPage</target>
+        <target>lightning__FlowScreen</target>
+        <target>lightning__RecordPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="title" type="String" role="inputOnly" description="Upload file title" required="true" default="Upload File"/>
+            <property name="parentId" type="String" role="inputOnly" description="parentId" required="true" default="0"/>
+            <property name="acceptedFormats" type="String" role="inputOnly" description="Accepted formts. Insert a string with dot and extension, sepertad with comma. E.g '.pdf, .jpg, .jpeg'"/>
+            <property name="forbiddenFormats" type="String" role="inputOnly" description="Forbidden formts. Insert a string with dot and extension, sepertad with comma. E.g '.zip, .rar, .md5'"/>
+            <property name="forbiddenFileMessage" type="String" role="inputOnly" description="Message to show if invalid file format was uploaded." required="true" default="Forbidden file format was uploaded. Please upload a valid file format."/>
+            <property name="isRequired" type="Boolean" role="inputOnly" description="Boolean. If true the upload will be marked as mandatory" default="false"/>
+            <property name="missingValueMessage" type="String" role="inputOnly" description="This message will be shown if no file were added" default="Please upload a file!"/>
+            <property name="maxFileSize" type="Integer" role="inputOnly" description="The Max file size in MB" required="true" default="3"/>
+            <property name="contentId" type="String" role="outputOnly" description="The uploaded File ContentVersion Id"/>
+            <property name="fileNameInSalesforce" type="String" role="inputOnly" description="The name that the file will get upon insert. If remains empty, the file's existing name will be taken."/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

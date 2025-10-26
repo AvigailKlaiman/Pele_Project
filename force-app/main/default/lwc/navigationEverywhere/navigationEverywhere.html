@@ -1,0 +1,90 @@
+<template>
+    <template if:true={isShow}>
+    <lightning-card  title="Navigate Everywhere Action">
+
+        <div class="slds-p-around_medium lgc-bg">
+        <lightning-combobox
+            name="Actions"
+            label="Destination Type"
+            value={DestinationType}
+            placeholder="Select Action"
+            options={options}
+            onchange={handleChange} ></lightning-combobox>
+        </div>
+
+        <template if:true={isApp}>
+            <div class="slds-p-around_medium lgc-bg">
+            <button class={cssClass} onclick={handleToggleClick}>
+                <lightning-icon icon-name={iconName}></lightning-icon>     
+            </button>   
+        </div>
+        </template>
+
+        <template if:true={isDestinationName}>
+            <div class="slds-p-around_medium lgc-bg">
+                <lightning-input type="text" label="Destination Name" value={DestinationName} placeholder={DestinationNamePH} onchange={handleDesName}></lightning-input>
+            </div>
+        </template>
+
+        <template if:true={buttonClicked}>
+            <div class="slds-p-around_medium lgc-bg">
+                <lightning-input type="text" label="Destination Object Api Name" value={ObjectApiName} placeholder="Destination Object Api Name" onchange={handledesObjApiVal}></lightning-input>
+            </div>
+        </template>
+
+        <template if:true={isDestinationAction}>
+            <div class="slds-p-around_medium lgc-bg">
+            <lightning-combobox
+                name="DestinationActions"
+                label="Detination Action"
+                value={Action}
+                placeholder="Select Action"
+                options={ActionOptions}
+                onchange={handleActionChange}
+                disabled={isDisabled} ></lightning-combobox>
+            </div>
+        </template>
+
+        <template if:true={isDestinationActionFilter}>
+            <div class="slds-p-around_medium lgc-bg">
+                <lightning-input type="text" label="Destination Action Filter" placeholder={DestinationActionFilterPH}></lightning-input>
+            </div>
+
+        </template>
+
+        <template if:true={isDestinationRecordId}>
+            <div class="slds-p-around_medium lgc-bg">
+                <lightning-input type="text" label="Destination RecordId" value={RecordId} placeholder={DestinationRecordIdPH} onchange={handleDesRecordId}></lightning-input>
+            </div>
+
+        </template>
+
+        <template if:true={isDestinationURL}>
+            <div class="slds-p-around_medium lgc-bg">
+                <lightning-input type="text" label="Destination URL" placeholder="Destination URL" value={URLvalue} onchange={handleDesURLval}></lightning-input>
+            </div>
+
+        </template>
+
+        <template if:true={isRelationshipName}>
+            <div class="slds-p-around_medium lgc-bg">
+                <lightning-input type="text" label="Relationship Name" value={RelatedObject} placeholder={RelationshipPH} onchange={handleRelationShip}></lightning-input>
+            </div>
+
+        </template>
+
+        <!--<template if:true={isDefaultVals}>
+            <div class="slds-p-around_medium lgc-bg">
+                <lightning-input type="text" label="Default Value" placeholder="Default Value"></lightning-input>
+            </div>
+
+        </template>-->
+
+        <div class="slds-p-around_medium lgc-bg">
+            <lightning-button label="Navigation" onclick={navigationToActions}></lightning-button>
+        </div>
+
+    </lightning-card>
+
+</template>
+</template>

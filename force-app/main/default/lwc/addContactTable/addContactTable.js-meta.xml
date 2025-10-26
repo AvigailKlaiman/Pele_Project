@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>48.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__FlowScreen</target>
+        <target>lightningCommunity__Page</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="accountRecordId" label="Account Record ID" type="String" role="inputOnly" required="true"/>
+            <property name="rowsDataList" label="Contacts to Create" type="@salesforce/schema/Contact[]" role="outputOnly" description="Contact structured list that can be used as flow Contact Collection."/>
+            <property name="skipped" label="Screen skipped?" type="Boolean" role="outputOnly" description="Returns True if the user presse 'Skipped' button"/>
+            <property name="isUtilityBar" label="Is from utility bar" type="Boolean" role="inputOnly" required="true" default="false"/>
+            <property name="isLoginFLow" label="Is login flow" type="Boolean" role="inputOnly" required="true" default="false" description="Boolean. Detemines wheather to show the skip button or not"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

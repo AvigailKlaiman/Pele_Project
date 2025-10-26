@@ -1,0 +1,52 @@
+<template>
+	<lightning-card>
+		<div id="skip" if:true={isLoginFLow}>
+			<lightning-button label="דלג" title="skip" onclick={skip} variant="brand-outline" class="skip">
+			</lightning-button>
+		</div>
+		<div id="table">
+			<!-- <table class="slds-table slds-table--bordered slds-box" role="grid" style="max-width:690px"> -->
+			<table class={tableClass} role="grid">
+				<template for:each={rowsList} for:item="row">
+					<c-add-contact-row key={row.key} row-num={row.rowNum} is-last={row.isLast} ondeletecmp={deleteCmp}
+					id-type-picklist={idTypePicklist} roles-picklist={rolesPicklist} is-delete-shown={row.isDeleteShown} onaddcmp={addCmp} labels={labels}>
+					</c-add-contact-row>
+				</template>
+			</table>
+
+			<div id="submitContainer" class="submitContainer">
+				<div class={submitBtnClass}>
+					<lightning-button if:true={loginFlow} label="Previous" onclick={previous} variant="brand-outline"
+						class="slds-button"></lightning-button>
+					<lightning-button label={labels.resetBtn} title={labels.resetBtn} onclick={reset} variant="brand-outline"
+						class="slds-button"></lightning-button>
+					<lightning-button label={labels.submitBtn} title={labels.submitBtn} onclick={submit} variant="brand-outline"
+						type="submit" class="slds-button">
+					</lightning-button>
+				</div>
+			</div>
+		</div>
+	</lightning-card>
+
+	<div id="error" style="height:16rem; display: unset;" if:true={error}>
+		<section role="alertdialog" tabindex="0" aria-labelledby="prompt-heading-id"
+			aria-describedby="prompt-message-wrapper" class="slds-modal slds-fade-in-open slds-modal_prompt"
+			aria-modal="true">
+			<div id="modalContainer" class="slds-modal__container" style="width:350px">
+				<header class="slds-modal__header slds-theme_warning slds-theme_alert-texture">
+					<h2 class="slds-text-heading_medium" id="prompt-heading-id">{labels.attention}</h2>
+				</header>
+				<div id="prompt-message-wrapper" class="slds-modal__content slds-p-around_medium">
+					<template for:each={error} for:item="errorItem">
+						<p class="errorMsg" key={errorItem}>{errorItem}</p>
+					</template>
+				</div>
+				<footer class="slds-modal__footer slds-theme_default">
+					<button class="slds-button slds-button_neutral" onclick={closePopup}>{labels.okay}</button>
+				</footer>
+			</div>
+		</section>
+		<div class="slds-backdrop slds-backdrop_open"></div>
+	</div>
+
+</template>

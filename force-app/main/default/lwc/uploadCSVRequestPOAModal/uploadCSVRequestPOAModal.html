@@ -1,0 +1,129 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 07-17-2024
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <c-modal-container is-loading={isLoading}>
+        <div>
+            <template if:true={requierdChecked}>
+              <div class="slds-form-element">
+                <div class="slds-form-element__control">
+                  <lightning-formatted-rich-text value={labels.approveCheckboxText}></lightning-formatted-rich-text>
+                  <lightning-formatted-rich-text value={labels.approveCheckboxText2}></lightning-formatted-rich-text>
+                  <div class="slds-checkbox">
+                    <abbr class="slds-required" title="required">*</abbr>
+                    <input type="checkbox" name="options" id="checkbox-unique-id-83" value="checkbox-unique-id-83" onchange={handleClickCheckbox}/>
+                    <label class="slds-checkbox__label" for="checkbox-unique-id-83">
+                      <span class="slds-checkbox_faux"></span>
+                      <span class="slds-form-element__label">
+                        <lightning-formatted-rich-text value={labels.checkboxText}></lightning-formatted-rich-text>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </template>
+            <template if:false={isLimitReached}>
+              <div class="form-section">
+                <div class="form-section-title">
+                  {labels.ApplicationDocument}
+                </div>
+                <div class="form-section-description">
+                  {labels.ApplicationDocumentDescription}
+                </div>
+
+                <div if:true={documentUrl}>
+                  <a href={documentUrl} target="_blank">
+                    <lightning-icon icon-name="doctype:excel"></lightning-icon>
+                    <span class="slds-p-horizontal_xx-small">{labels.DocumentToFillOut}</span>
+                  </a>
+                </div>
+                <div class="slds-p-vertical_medium">
+                  <div class="slds-grid slds-grid_vertical-align-center">
+                    <lightning-button variant="neutral" onclick={uploadClickHandler} icon-name="utility:upload"
+                                      label={labels.UploadRequestDocument}>
+                    </lightning-button>
+                    <span if:true={uploadedFileName}
+                          class="slds-p-horizontal_small slds-text-body_regular slds-truncate" title={uploadedFileName}>{uploadedFileName}</span>
+                  </div>
+
+
+                  <div if:true={isFileSizeError} class="slds-form-element__help slds-text-color_error">
+                    {labels.TooBigFileError}
+                  </div>
+
+                  <div class="slds-p-top_medium">{numberOfRecordsText}</div>
+                  <div if:true={isNewSettlement} class="slds-p-top_medium colorRed">{labels.Comments}</div>
+                </div>
+              </div>
+            </template>
+        </div>
+        <template if:true={isDone}>
+            <div class="f-size-1rem slds-m-bottom_medium">
+            <lightning-formatted-rich-text value={uploadCompletedText}></lightning-formatted-rich-text>
+            </div>
+
+            <c-expandable-section if:true={hasFailedUploadRecords}>
+            <div slot="title" class="">{labels.FailedRecords}</div>
+
+            <div class="slds-p-around_small">
+                <ul class="slds-has-dividers_around-space">
+                <template for:each={uploadResults.errorUploads} for:item="record">
+                    <li key={record.recordNumber} class="slds-item">
+                    <div class="">{labels.Record} {record.recordNumber}</div>
+                    <ul class="slds-list_dotted slds-has-error">
+                        <template for:each={record.errors} for:item="error">
+                        <li key={error.key} class="slds-text-color_error">
+                            {error.message}
+                        </li>
+                        </template>
+                    </ul>
+                    </li>
+                </template>
+                </ul>
+            </div>
+            </c-expandable-section>
+        </template>
+        </div>
+
+        <div slot="footer">
+        <div class="slds-grid slds-gutters_xx-small slds-grid_align-end">
+            <template if:false={isDone}>
+            <div class="slds-col">
+                <button class="slds-button slds-button_neutral" onclick={cancelClickHandler}>
+                {labels.Cancel}
+                </button>
+            </div>
+            <div class="slds-col">
+                <button if:true={isInited} class="slds-button slds-button_brand" disabled={isSubmitButtonDisabled}
+                        onclick={submitClickHandler}>
+                {labels.Submit}
+                </button>
+            </div>
+            </template>
+            <template if:true={isDone}>
+            <div class="slds-col">
+                <button class="slds-button slds-button_brand" onclick={cancelClickHandler}>
+                {labels.Done}
+                </button>
+            </div>
+            </template>
+        </div>
+        </div>
+        <div slot="loader" class="loader-container">
+        <div class="loader-container__spinner-wrapper">
+            <lightning-spinner class="loader-container__spinner" variant="brand" alternative-text="מעבד נתונים"></lightning-spinner>
+        </div>
+        <div if:true={uploadingProgress} class="loader-container__progress-wrapper">
+            <lightning-progress-bar value={uploadingProgress.percent} size="large"></lightning-progress-bar>
+
+            <div class="slds-text-heading_small slds-text-align_right">
+            {uploadingProgressText}
+            </div>
+        </div>
+        </div>
+    </c-modal-container>
+</template>

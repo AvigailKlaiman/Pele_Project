@@ -1,0 +1,29 @@
+<template>
+    <div if:true={uploadSuccess} id="remove" class="child">
+        <lightning-button-icon class="child" icon-name="action:delete" onclick={removeFiles} alternative-text="Delete"
+            title="Delete"></lightning-button-icon>
+    </div>
+    <div class="required child" if:true={isRequired}>
+        *
+    </div>
+    <div id="uploadButton" class="child">
+        <lightning-file-upload label={title} name="fileUploader" accept={acceptedFormats} record-id={parentId}
+            onuploadfinished={handleUploadFinished} multiple={allowMultiple} disabled={uploadSuccess} >
+        </lightning-file-upload>
+    </div>
+    <div class="child" if:true={uploadSuccess}>
+        <lightning-icon class="child" icon-name="utility:success" alternative-text="Success!" variant="success"
+            title="success variant small" size="small"></lightning-icon>
+    </div>
+    <div class="child" if:true={uploadSuccess}>
+        <p>{successMessage}</p>
+    </div>
+
+    <div class="error" if:true={error}>
+        </br>
+        <lightning-icon icon-name="standard:first_non_empty" alternative-text="Error occurred" size="small"
+            title="Error occurred">
+        </lightning-icon>
+        <p class="errorMessage">{error}</p>
+    </div>
+</template>

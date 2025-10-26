@@ -1,0 +1,193 @@
+*{
+     font-family: Helvetica, Arial, sans-serif;
+}
+body{
+    direction: rtl;    
+}
+.themeLayoutStarterWrapper{
+    background-color:#D3D3D3; 
+}
+.isPageWidthFixed-true{
+  
+    margin-left:5rem;
+    margin-right:5rem;
+    background-color:white;
+}
+.slds-scope .slds-table th, .slds-scope .slds-table td {
+  padding: 0 !Important; 
+}
+
+.forceCommunityThemeNav .mainNavItem {
+    padding-right: 0.6em !important;
+    padding-left: 20px !important;
+    color: white !important;
+}
+
+.forceCommunityTabset.uiTabset>.uiTabBar .uiTabItem {
+    padding-right: 1em !important;
+    padding-left: 0 !important;
+}
+
+.forceCommunityThemeNav.jepsonHomeHeader .mainNavItem .linkBtn:hover {
+    color: white !important;
+    background-color: #3b53ff;
+    border-radius: 0.52em;
+}
+
+.forceCommunityThemeNav.jepsonHomeHeader .mainNavItem .linkBtn:hover:after {
+    color: white !important;
+}
+
+.forceCommunityThemeNav.themeNavContainer.navMenuType-expanded {
+    min-height: 32px;
+    width: fit-content;
+    text-align: center;
+    display: inline;
+    font-size: initial;
+}
+
+.uiTabset--default .tabs__item+.tabs__item {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+
+.forceCommunityThemeNav .visible-links {
+    font-size: larger;
+}
+
+.slds-button_brand{
+   color: white;
+}
+
+.forceOutputRecordType .recordTypeName {
+    text-align: right !important;
+    padding-right: 0.5em;
+}
+
+.forcePageBlockItemView .slds-form-element__static {
+    padding-right: 0.5em;
+}
+
+.forceBaseListView thead th, .forceBaseListView tbody td, .forceBaseListView tbody th {
+    padding-right: var(--lwc-varSpacingHorizontalMedium,1rem);
+    padding-left: 0;
+    text-align: right !important;;
+}
+
+.forceRelatedListPreviewGrid.forceBaseListView tbody th, .forceRelatedListPreviewGrid.forceBaseListView tbody td {
+    padding-right: var(--lwc-varSpacingHorizontalMedium,1rem) !important;
+    padding-left: 0 !important;
+    text-align: right;
+}
+
+.slds-visual-picker + .slds-visual-picker {
+    margin-right: var(--lwc-spacingMedium,1rem);
+}
+
+.slds-form-element__legend {
+    float: right;
+    padding-left: 1em;
+}
+
+.slds-visual-picker__text-check {
+    top: 0.05rem;
+    right: 0.3em;
+    width: var(--lwc-squareIconXSmallContent,0.4rem);
+    height: var(--lwc-squareIconXSmallContent,0.4rem);
+}
+
+.slds-modal__footer{
+    text-align: left;
+}
+
+.slds-button--neutral {
+    padding-right: var(--sds-c-button-neutral-spacing-inline-start, var(--lwc-spacingMedium,1rem));
+    padding-left: var(--sds-c-button-neutral-spacing-inline-end, var(--lwc-spacingMedium,1rem));
+}
+
+.folderListView .slds-table tbody .slds-hyphenate {
+    text-align: right;
+}
+
+.forceRelatedListPreviewGrid.forceBaseListView tbody td {
+    padding-left: var(--lwc-varSpacingHorizontalMedium,1rem) !important;
+    padding-right: 0 !important;
+    text-align: right;
+    padding-right: 0.5em !important;
+}
+
+.forceRelatedListPreviewGrid.forceBaseListView tbody th, .forceRelatedListPreviewGrid.forceBaseListView tbody td {
+    padding-right: 0.5em !important;
+}
+
+.forceVirtualAutocompleteMenuOption .forceIcon {
+    padding-left: var(--lwc-spacingXSmall,0.5rem) !important;
+    padding-right: 0 !important;
+}
+
+
+.forceListViewManagerDisplaySwitcher {
+    display: none;
+}
+
+.uiPicklistLabel.uiPicklistLabel-left{
+	float: right;
+}
+
+div[class="slds-grid forceActionsContainer"] 
+  span
+    button:first-of-type 
+      {display: none;}
+
+.slds-dropdown_right, .slds-dropdown--right {
+    right: auto;
+    left: 0;
+    transform: translateX(0);
+}
+.slds-dropdown_left, .slds-dropdown--left {
+    right: 0px;
+    left: auto;
+    transform: translateX(0px);
+}
+/*16.03.2021*/
+.folderPickerDialogPanel .pickerRow button.slds-button {
+    min-width: 100%;
+    max-width: 100%;
+    text-align: inherit;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    padding-right: 3em;
+}
+.forceCommunityAnalyticsObjectHome .folderNavigator {
+    max-width: none!important;
+    max-height: none!important;
+}
+.folderNavigator .listViewContainer {
+    overflow-x: hidden!important;
+}
+.lwc-relatedFiles-pele [data-label="הורד"] span.slds-grid.slds-grid_align-spread {
+    justify-content: center;
+}
+.lwc-relatedFiles-pele [data-label="מחיקה"] span.slds-grid.slds-grid_align-spread {
+    justify-content: center;
+}
+.lwc-relatedFiles-pele [data-label="הצג"] span.slds-grid.slds-grid_align-spread {
+    justify-content: center;
+}
+.slds-media__figure{
+    margin-left: 1%;
+}
+.slds-button__icon_left, .slds-button__icon--left{
+    margin: 0;
+}
+/*09.05.2021*/
+.uiTabset--default .tabs__item {
+    letter-spacing: 0;
+}
+.forceCommunityRecordListDesktop .slds-page-header {
+    padding-right: 1em!important;
+    padding-left: 2em!important;
+}
+:root { --dxp-c-section-columns-max-width: 1170px; }

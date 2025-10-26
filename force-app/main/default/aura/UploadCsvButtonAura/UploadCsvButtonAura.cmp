@@ -1,0 +1,18 @@
+<aura:component
+  implements="forceCommunity:availableForAllPageTypes,force:hasRecordId"
+  access="global"
+  extends="c:BaseComponent"
+>
+  <!-- attrs -->
+  <aura:attribute name="recordId" type="String" default="" />
+
+  <!-- handlers -->
+
+  <!-- events -->
+  <!-- methods -->
+
+  <div>
+    <c:AuraLwcBridge></c:AuraLwcBridge>
+    <c:uploadCsvRequestButton></c:uploadCsvRequestButton>
+  </div>
+</aura:component>

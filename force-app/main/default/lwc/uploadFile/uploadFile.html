@@ -1,0 +1,12 @@
+<template>
+    <lightning-card title="CSV File Uploader" icon-name="custom:custom20">
+        <lightning-file-upload
+                label=""
+                name="fileUploader"
+                accept={acceptedFormats}
+                record-id={recordId}
+                onuploadfinished={handleUploadFinished}
+                multiple>
+        </lightning-file-upload>
+    </lightning-card>
+</template>

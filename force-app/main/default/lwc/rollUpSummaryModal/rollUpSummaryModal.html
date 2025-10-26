@@ -1,0 +1,88 @@
+<template>
+
+    <div class="slds-p-around_medium">
+        
+            <lightning-combobox
+            name="TargaetObject"
+            label="Target Object"
+            value={targetObjectValue}
+            placeholder="Select Object"
+            options={objectOptions}
+            onchange={handleChange_getchildObj} ></lightning-combobox>
+    <br/>
+    <template if:true={isSelectedTargetObj}>
+        <lightning-combobox
+            name="SourceObjects"
+            label="Source Object"
+            value={sourceObjectValue}
+            placeholder="Select Source Object"
+            options={childObjectOptions}
+            onchange={handleSourceObjectChange} ></lightning-combobox>
+        </template>
+            <br/>
+            <template if:true={isSelectedObj}>
+              <!--  <lightning-combobox
+                name="relationshipeField"
+                label="Relationship Field"
+                value={relationshipeFieldValue}
+                placeholder="Select Field"
+                options={fieldsRelationOption}
+                onchange={handleRelationFieldChange} ></lightning-combobox>-->
+               
+                    <lightning-combobox
+                    name="operationField"
+                    label="Operation Field"
+                    value={operationFieldValue}
+                    placeholder="Select Field"
+                    options={operationOption}
+                    onchange={handleOperationFieldChange} ></lightning-combobox>
+            </template><br/>
+            <template if:true={isOperationField}>
+                <lightning-combobox
+                name="Sourcefields"
+                label="Source Fields"
+                value={sourcefieldValue}
+                placeholder="Select Source Field"
+                options={sourcefieldsOption}
+                onchange={handleSourceFieldChange} ></lightning-combobox>
+        </template><br/>
+        <template if:true={isSourceValue}>
+            <lightning-combobox
+            name="Targetfields"
+            label="Target Fields"
+            value={targetFieldValue}
+            placeholder="Select Target Field"
+            options={targetFieldsOption}
+            onchange={handleTargetFieldChange} ></lightning-combobox>
+            </template><br/>
+            <template if:true={isTargetField}>
+                <div class="demo-only demo-only--sizing slds-grid slds-wrap">
+                    <div class="slds-size_1-of-2">
+                <lightning-radio-group name="radioGroup"
+                label="Radio Group"
+                options={options}
+                value={value}
+                onchange={handleChange}
+                    required
+                type="radio"></lightning-radio-group>
+            </div>
+            <template if:true={isFilter}>
+            <div class="slds-size_1-of-2">
+        <lightning-input type="text" label="Criteria" value={filterCriteriaValue} placeholder="Filter Criteria" onchange={handleFilterCriteria}></lightning-input>
+    </div>
+    </template>
+    </div>
+            </template><br/>
+    
+            <template if:true={val}>
+                <div>
+    
+                </div>
+    
+            </template>
+            
+            
+            <br/><br/>
+        </div>
+    
+    </template>

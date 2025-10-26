@@ -1,0 +1,46 @@
+body{
+	direction: rtl;	
+}
+
+.slds-form-element__label{
+	direction: rtl;	
+}
+
+.slds-scope .slds-form_compound .slds-form-element__row .slds-form-element+.slds-form-element, .slds-scope .slds-form--compound .slds-form-element__row .slds-form-element+.slds-form-element {
+    padding-right: var(--lwc-spacingXSmall,0.5rem);
+	padding-left: 0;
+}
+
+.slds-form_compound .slds-form-element__row .slds-form-element+.slds-form-element, .slds-form--compound .slds-form-element__row .slds-form-element+.slds-form-element {
+    padding-right: var(--lwc-spacingXSmall,0.5rem);
+	padding-left: 0;
+}
+
+.slds-form_compound .slds-form-element__row .slds-form-element + .slds-form-element{
+	padding-right: var(--lwc-spacingXSmall,0.5rem);
+	padding-left: 0;
+}
+
+.slds-scope .slds-form-element__legend {
+    float: right;
+    display: contents;
+}
+
+.slds-form-element__legend {
+    float: right;
+    display: contents;
+}
+
+.slds-form-element__label slds-form-element__legend {
+	float: right;
+    display: contents;
+}
+
+.slds-input{
+	direction: rtl !important;
+	text-align: right !important;
+}
+
+.slds-button + .slds-button {
+    margin-right: var(--lwc-spacingXxSmall,0.25rem);
+}

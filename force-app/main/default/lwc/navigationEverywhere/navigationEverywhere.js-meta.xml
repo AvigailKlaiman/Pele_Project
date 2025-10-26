@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>52.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets> 
+        <target>lightning__AppPage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__HomePage</target>
+        <target>lightning__FlowScreen</target>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+        <targetConfigs>
+            <targetConfig targets="lightning__FlowScreen">
+                <property label="DestinationType" name="DestinationType" type="String" datasource="value1,value2,value3" default="value1"/>
+                <property name="DestinationType2" label="Destination Type" type="String" description="Type Action" default="Object" role="inputOnly" required="true"/>
+                <property name="DestinationName" label="Destination Name" type="String" description="Name Of Object " role="inputOnly"/>
+                <property name="RecordId" label="Record Id" type="String" role="inputOnly" description="The record Id for specipied record"/>
+                <property name="RelatedObject " label="Related Object Name" type="String" description="Related Object Name For Related list" />
+                <property name="ObjectApiName" label="Object Api Name" type="String" role="inputOnly" description="Object api name for app"/>
+                <property name="URLvalue" label="URL Value" type="String" role="inputOnly" description="Destination URL"/>
+                <property name="Action" label="Action" type="String" role="inputOnly" description="Destination Action"/>
+                <property name="usedInCommunity" label="usedInCommunity" type="String" role="inputOnly" default="false" description="Destination Action"/>
+            </targetConfig>
+            <targetConfig targets="lightningCommunity__Default">
+                <property name="DestinationType2" label="Destination Type" type="String" description="Type Action" default="Object" required="true"/>
+                <property name="DestinationName" label="Destination Name" type="String" description="Name Of Object " />
+                <property name="RecordId" label="Record Id" type="String"  description="The record Id for specipied record"/>
+                <property name="RelatedObject " label="Related Object Name" type="String" description="Related Object Name For Related list" />
+                <property name="ObjectApiName" label="Object Api Name" type="String" description="Object api name for app"/>
+                <property name="URLvalue" label="URL Value" type="String" description="Destination URL"/>
+                <property name="Action" label="Action" type="String" description="Destination Action"/>
+            </targetConfig>
+        </targetConfigs>
+</LightningComponentBundle>

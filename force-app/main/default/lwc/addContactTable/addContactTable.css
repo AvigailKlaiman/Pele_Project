@@ -1,0 +1,36 @@
+.submitContainer{
+    display: contents;
+    text-align: center;    
+}
+
+.submitBtn{
+    padding: 25px 0px 10px 0px;
+    width: 106em;
+}
+
+.table{
+    width: 106em;
+}
+
+.table{    
+    display: inherit;
+    padding-left: 1em;
+    padding-right: 1em;
+    text-align: center;
+}
+
+.skip{
+    float:right;
+    padding-left: 1em;
+    padding-right: 1em;
+    padding-bottom: 0.5em;
+}
+
+.modalContainer{
+    max-width: 44rem;
+}
+
+.errorMsg{
+    white-space: pre-line;
+    direction: rtl;
+}

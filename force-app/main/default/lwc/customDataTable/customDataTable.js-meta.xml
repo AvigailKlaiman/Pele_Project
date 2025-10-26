@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>52.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets> 
+        <target>lightning__AppPage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__HomePage</target>
+        <target>lightningCommunity__Page</target>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="cmpTitle" type="String" label="Component title" description=""/>
+            <property name="cmpIcon" type="String" label="Component Icon name" description="Example: 'standard:feed'"/>
+            <property name="soqlQuery" type="String" label="SOQL query with fields"/>
+            <property name="fieldsToDisplay" type="String" label="Fields in columns"/>
+            <property name="isReturnSelected" type="Boolean" label="If return selected" description="TRUE if show select option ant return collection"/>
+            <property name="isSortable" type="Boolean" label="If sortable" description="TRUE if show sorting on column"/>
+            <property name="isFilterAvailable" type="Boolean" label="If show filter option" description="TRUE if show filter option"/>
+            <property name="selectedIds" type="String" label="Selected Ids" description="Selected Ids separated with commas"/>
+            <property name="selectedIdsNum" type="Integer" label="Selected Ids number" description="Selected Ids number"/>
+        </targetConfig>
+
+        <targetConfig targets="lightning__HomePage">
+            <property name="cmpTitle" type="String" label="Component title" description=""/>
+            <property name="cmpIcon" type="String" label="Component Icon name" description="Example: 'standard:feed'"/>
+            <property name="soqlQuery" type="String" label="SOQL query with fields"/>
+            <property name="fieldsToDisplay" type="String" label="Fields in columns"/>
+            <property name="isReturnSelected" type="Boolean" label="If return selected" description="TRUE if show select option ant return collection"/>
+            <property name="isSortable" type="Boolean" label="If sortable" description="TRUE if show sorting on column"/>
+            <property name="isFilterAvailable" type="Boolean" label="If show filter option" description="TRUE if show filter option"/>
+            <property name="selectedIds" type="String" label="Selected Ids" description="Selected Ids separated with commas"/>
+            <property name="selectedIdsNum" type="Integer" label="Selected Ids number" description="Selected Ids number"/>
+        </targetConfig>
+
+    </targetConfigs>
+</LightningComponentBundle>

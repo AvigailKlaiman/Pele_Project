@@ -1,0 +1,59 @@
+:host {
+  display: inline-grid;
+  padding: 1em;
+}
+
+.rowNumber{
+  border-radius: 100px;
+  background-color: #f8941e;;
+  color: white;
+  text-align: center;
+  width: 23em;
+}
+
+td{
+  direction: rtl;
+  text-align: right;
+  width: 23em;
+  padding: 0!important;
+  display: inline-flex;
+}
+
+.separator{
+  padding-left: 1em;
+}
+
+.button_custom{
+  float: left;
+  margin-right: 1em;
+}
+
+.mandatoryField{
+  padding-left: 10px;
+  padding-right: 1px;
+  display: inline-block;
+  color: red;
+}
+
+.deleteAddSection{
+  display: block; 
+  display:inline-block; 
+  padding-top: 2em;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* On screens that are 600px wide or less, go from four columns to two columns */
+@media screen and (max-width: 600px) {
+  .rolesContainer{
+    width:auto;
+  }
+}
+
+/* On screens that are 600px wide or less, make the columns stack on top of each other instead of next to each other */
+@media screen and (min-width: 600px) {
+  .rolesContainer{
+    margin: auto;
+    width:80%;
+  }
+}

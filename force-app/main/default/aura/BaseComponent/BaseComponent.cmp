@@ -1,0 +1,12 @@
+<aura:component
+  extensible="true"
+  abstract="true"
+  access="global"
+  implements="force:hasRecordId"
+>
+  <!-- attrs -->
+  <aura:attribute name="recordId" type="String" />
+  <aura:attribute name="isLoading" type="Boolean" default="false" />
+
+  {!v.body}
+</aura:component>

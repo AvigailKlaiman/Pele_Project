@@ -1,0 +1,260 @@
+<!-- sldsValidatorIgnore -->
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 09-08-2024
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <div style="background-color: aquamarine;"> 
+    <lightning-file-upload
+    label="Attach receipt"
+    name="fileUploader"
+    accept={acceptedFormats}
+    record-id={myRecordId}
+    onuploadfinished={handleUploadFinished}
+    multiple
+>
+</lightning-file-upload>
+    <c-modal-container is-loading={isLoading}>
+      <div slot="header">
+        <h2 class="slds-modal__title slds-hyphenate">{labels.NewRequest}</h2>
+      </div>
+      <div class="slds-hide iframe-container" lwc:dom="manual" data-iframe-container></div>
+      <lightning-file-upload
+      label="Attach receipt"
+      name="fileUploader"
+      accept={acceptedFormats}
+      record-id={myRecordId}
+      onuploadfinished={handleUploadFinished}
+      multiple>
+  </lightning-file-upload>
+  <hr>
+      <div class="slds-p-around_medium inner-content">
+        <c-errors-alert errors={errors} closeable onclose={closeErrorsHandler}></c-errors-alert>
+  
+        <template if:false={isDone}>
+          <div if:true={isInited} class="form-wrapper">
+            <div class="slds-m-bottom_medium form-section">
+  
+            </div>
+            <!--added -->
+            <div class="slds-m-bottom_medium form-section">
+              <fieldset>
+                <legend class="slds-form-element__legend slds-form-element__label">
+                  <div class="form-section-title">{labels.requestTypeTitle}</div>
+                  <div class="form-section-description">{labels.requestTypeTitleDescription}</div>
+                </legend>
+                <div class="slds-form-element__control">
+                  <div class="slds-radio_button-group">
+                    <template for:each={requestTypeTitleOptions} for:item="option">
+                      <span class="slds-button slds-radio_button" key={option.key}>
+                        <input type="radio" name={formFieldNames.requestTypeHD} id={option.key} checked={option.isChecked}
+                               value={option.value} onchange={formFieldChangeHandler} />
+                        <label class="slds-radio_button__label" for={option.key}>
+                          <span class="slds-radio_faux">{option.label}</span>
+                        </label>
+                      </span>
+                    </template>
+                  </div>
+                </div>
+                <div class="slds-text-heading_label-normal">{labels.RequestTypeSubDescription}</div>
+              </fieldset>
+            </div>
+  
+            <div if:true={hasRequestType} class="slds-m-bottom_medium form-section">
+            <div class="slds-m-bottom_medium form-section">
+              <fieldset>
+                <legend class="slds-form-element__legend slds-form-element__label">
+                  <!-- <template if:true={required}>
+                    <abbr class="slds-required" title={i18n.required}>*</abbr>
+                  </template> -->
+                  <div class="form-section-title">{labels.RequestType}</div>
+                  <div class="form-section-description">{labels.RequestTypeDescription}</div>
+                </legend>
+                <div class="slds-form-element__control">
+                  <div class="slds-radio_button-group">
+                    <template for:each={requestTypeOptions} for:item="option">
+                      <span class="slds-button slds-radio_button" key={option.key}>
+                        <input type="radio" name={formFieldNames.requestType} id={option.key} checked={option.isChecked}
+                               value={option.value} disabled={option.isDisabled} onchange={formFieldChangeHandler} />
+                        <label class="slds-radio_button__label" for={option.key}>
+                          <span class="slds-radio_faux">{option.label}</span>
+                        </label>
+                      </span>
+                    </template>
+                  </div>
+                </div>
+                <div class="slds-text-heading_label-normal">{labels.RequestTypeSubDescription}</div>
+              </fieldset>
+            </div>
+          </div>
+            <div if:true={hasSettlements} class="slds-m-bottom_medium form-section">
+              <fieldset>
+                <legend class="slds-form-element__legend slds-form-element__label">
+                  <!-- <template if:true={required}>
+                    <abbr class="slds-required" title={i18n.required}>*</abbr>
+                  </template> -->
+                  <div class="form-section-title">{labels.Settlement}</div>
+                  <div class="form-section-description">
+                    {labels.SettlementDescription}
+                  </div>
+                </legend>
+                <!-- <c-picklist-select
+                  name={formFieldNames.settlement}
+                  value={editData.settlement}
+                  options={settlementOptions}
+                  onchange={formFieldChangeHandler}
+                >
+                </c-picklist-select> -->
+                <div class="slds-form-element__control">
+                  <div class="slds-radio_button-group">
+                    <template for:each={settlementOptions} for:item="option">
+                      <span class="slds-button slds-radio_button" key={option.key}>
+                        <input type="radio" name={formFieldNames.settlement} id={option.key} checked={option.isChecked}
+                               value={option.value} disabled={option.isDisabled} onchange={formFieldChangeHandler} />
+                        <label class="slds-radio_button__label" for={option.key}>
+                          <span class="slds-radio_faux">{option.label}</span>
+                        </label>
+                      </span>
+                    </template>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div if:false={isCsvContainerVisible}>
+              <div class="slds-text-heading_label-normal">{mobilityFutureError}</div>
+            </div>
+            <div if:true={isCsvContainerVisible} class="">
+              <template if:true={isLimitReached}>
+                <div class="slds-has-error slds-p-vertical_medium">
+                  <div class="slds-form-element__help">
+                    {labels.QuoteLimitIsReached}
+                  </div>
+                </div>
+              </template>
+             <template if:true={isAuthorizedSignature}>
+                <template if:true={requierdChecked}>
+                  <div class="slds-form-element">
+                    <div class="slds-form-element__control">
+                      <lightning-formatted-rich-text value={labels.approveCheckboxText}></lightning-formatted-rich-text>
+                      <lightning-formatted-rich-text value={labels.approveCheckboxText2}></lightning-formatted-rich-text>
+                      <div class="slds-checkbox">
+                        <abbr class="slds-required" title="required">*</abbr>
+                        <input type="checkbox" name="options" id="checkbox-unique-id-83" value="checkbox-unique-id-83" onchange={handleClickCheckbox}/>
+                        <label class="slds-checkbox__label" for="checkbox-unique-id-83">
+                          <span class="slds-checkbox_faux"></span>
+                          <span class="slds-form-element__label">
+                            <lightning-formatted-rich-text value={labels.checkboxText}></lightning-formatted-rich-text>
+                          </span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </template>
+              </template>
+              <template if:false={isLimitReached}>
+                <div class="form-section">
+                  <div class="form-section-title">
+                    {labels.ApplicationDocument}
+                  </div>
+                  <div class="form-section-description">
+                    {labels.ApplicationDocumentDescription}
+                  </div>
+  
+                  <div if:true={documentUrl}>
+                    <a href={documentUrl} target="_blank">
+                      <lightning-icon icon-name="doctype:excel"></lightning-icon>
+                      <span class="slds-p-horizontal_xx-small">{labels.DocumentToFillOut}</span>
+                    </a>
+                  </div>
+                  <div if:true={documentUrl}>
+                    <a href={documentUrl} target="_blank">
+                      <lightning-icon icon-name="doctype:excel"></lightning-icon>
+                      <span class="slds-p-horizontal_xx-small">{labels.DocumentToFillOut}</span>
+                    </a>
+                  </div>
+                  <div class="slds-p-vertical_medium">
+                    <div class="slds-grid slds-grid_vertical-align-center">
+                        <lightning-file-upload
+                        label="Attach receipt"
+                        name="fileUploader"
+                        accept={acceptedFormats}
+                        record-id={myRecordId}
+                        onuploadfinished={handleUploadFinished}
+                        multiple
+                    >  </lightning-file-upload>
+
+                      <lightning-button variant="neutral" onclick={uploadClickHandler} icon-name="utility:upload"
+                                        label={labels.UploadRequestDocument}>
+                      </lightning-button>
+                      <span if:true={uploadedFileName}
+                            class="slds-p-horizontal_small slds-text-body_regular slds-truncate" title={uploadedFileName}>{uploadedFileName}</span>
+                    </div>
+  
+                    <div if:true={isFileSizeError} class="slds-form-element__help slds-text-color_error">
+                      {labels.TooBigFileError}
+                    </div>
+  
+                    <div class="slds-p-top_medium">{numberOfRecordsText}</div>
+                    <div if:true={isNewSettlement} class="slds-p-top_medium colorRed">{labels.Comments}</div>
+                  </div>
+                </div>
+              </template>
+            </div>
+  
+          </div>
+        </template>
+       
+        <!-- final popup -->
+        <template if:true={isDone}>
+          <div class="f-size-1rem slds-m-bottom_medium">
+            <lightning-formatted-rich-text value={uploadCompletedText}></lightning-formatted-rich-text>
+          </div>
+          <c-expandable-section if:true={hasFailedUploadRecords}>
+            <div slot="title" class="">{labels.FailedRecords}</div>
+            <div class="slds-p-around_small">
+              <ul class="slds-has-dividers_around-space">
+               <template for:each={errorsHML} for:item="record">
+                 <li key={record.key} class="slds-item">
+                    <p>{record.message}</p>   
+                 </li>
+                </template>
+              </ul>
+            </div>
+          </c-expandable-section>
+        </template>
+        
+      </div>
+  
+      <div slot="footer">
+        <div class="slds-grid slds-gutters_xx-small slds-grid_align-end">
+          <template if:false={isDone}>
+            <div class="slds-col">
+              <button class="slds-button slds-button_neutral" onclick={cancelClickHandler}> {labels.Cancel}</button>
+            </div>
+            <div class="slds-col">
+              <button if:true={isInited} class="slds-button slds-button_brand" disabled={isSubmitButtonDisabled} onclick={submitClickHandler}> {labels.Submit}</button>
+            </div>
+          </template>
+          <template if:true={isDone}>
+            <div class="slds-col">
+              <button class="slds-button slds-button_brand" onclick={cancelClickHandler}>{labels.Done}</button>
+            </div>
+          </template>
+        </div>
+      </div>
+      <div slot="loader" class="loader-container">
+         <div class="loader-container__spinner-wrapper">
+          <lightning-spinner class="loader-container__spinner" variant="brand" alternative-text="מעבד נתונים"></lightning-spinner>
+         </div>
+   
+         <div if:true={uploadingProgress} class="loader-container__progress-wrapper">
+          <lightning-progress-bar value={uploadingProgress.percent} size="large"></lightning-progress-bar>
+         <div class="slds-text-heading_small slds-text-align_right"> {uploadingProgressText} </div>
+        </div>
+      </div>
+    </c-modal-container>
+</div>
+  </template>

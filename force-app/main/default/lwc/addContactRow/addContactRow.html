@@ -1,0 +1,72 @@
+<template>
+	<td>
+		<div class="rowNumber">{rowNum}</div>
+	</td>
+	<td>
+		<lightning-combobox name="idtype" label={labels.idType} value={idtype} options={idTypePicklist}
+			onchange={handleInputChange} required>
+		</lightning-combobox>
+		<div class="separator"></div>
+		<lightning-input name="idnum" type="text" label={labels.idNum} value={idnum} onchange={handleInputChange}
+		pattern="[0-9]*" required></lightning-input>
+	</td>
+
+
+	<td>
+		<lightning-input name="firstName" type="text" label={labels.firstName} value={firstName}
+			onchange={handleInputChange} required></lightning-input>
+		<div class="separator"></div>
+		<lightning-input name="lastName" type="text" label={labels.lastName} value={lastName}
+			onchange={handleInputChange} required></lightning-input>
+	</td>
+
+	<td>
+		<lightning-input name="email" type="email" label={labels.email} value={email} onchange={handleInputChange}
+			required>
+		</lightning-input>
+		<div class="separator"></div>
+		<lightning-input name="phone" type="tel" label={labels.phone} value={phone} onchange={handleInputChange}
+			pattern="[0-9]*">
+		</lightning-input>
+	</td>
+
+	<td>
+		<lightning-input type="tel" label={labels.mobilePhone} name="mobilePhone" value={mobilePhone}
+			pattern="[0-9]{10}" onchange={handleInputChange} required>
+		</lightning-input>
+		<div class="separator"></div>
+		<lightning-input name="fax" type="tel" label={labels.fax} value={fax} onchange={handleInputChange}
+			pattern="[0-9]*">
+		</lightning-input>
+	</td>
+
+	<td>
+		<!-- <lightning-input name="role" type="text" label={labels.role} value={role} onchange={handleInputChange} required>
+		</lightning-input> -->
+		<lightning-combobox name="role" label={labels.role} value={role} options={rolesPicklist}
+			onchange={handleInputChange} required>
+		</lightning-combobox>
+		<div class="separator"></div>
+		<div style="display: block; padding-top: 1.5em;">
+			<!-- <lightning-input name="mailingApproved" title="Mailing Approved" type="checkbox" label={labels.mailingApproved}
+				value={mailingApproved} onchange={handleInputChange}>
+			</lightning-input> -->
+			<lightning-input name="isPortalUser" title="Create Portal user?" type="checkbox" label={labels.isPortalUser}
+				value={isPortalUser} onchange={handleInputChange}>
+			</lightning-input>			
+		</div>
+	</td>
+
+
+	<td>
+		<div if:true={isDeleteShown} class="deleteAddSection">
+			<lightning-button-icon icon-name="utility:delete" class="" size="x-medium" onclick={deleterow}>
+			</lightning-button-icon>
+		</div>
+		<div if:true={isLast} style="display:inline-block; padding:5px; padding-top: 2em; margin-left:auto;  margin-right:auto;">
+			<lightning-button-icon icon-name="utility:add" class="" size="x-medium" onclick={add}>
+			</lightning-button-icon>
+		</div>
+	</td>
+
+</template>
