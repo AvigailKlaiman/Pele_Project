@@ -6,6 +6,7 @@ import {ExcelParserIframe,	messageTypes} from './excelParserFrame';
 import uploadCsvRequestResources from '@salesforce/resourceUrl/uploadCsvRequest';
 import uploadCsvRequestResourcesHD from '@salesforce/resourceUrl/uploadCsvRequest_HD';
 
+
 const {	modalService,	errorsService,	toastService,	idGeneratorService,	formsService,	iconService} = services;
 const format = utils.formatTemplateTextWithNamedParams.bind(utils);
 const formFieldNames = {	requestType: 'requestType',	settlement: 'settlement',	requestTypeHD: 'requestTypeHD',};
@@ -25,6 +26,7 @@ export default class UploadCsvRequestModal extends LightningElement {
 
 	@track requierdChecked = false;
 	@track isChecked = false;
+	@track requiredEndDealChecked = false;
 	@track isAuthorizedSignature = false;
 	@track requiredSignature = null;
 	@track signatureStatus = '';
@@ -76,21 +78,27 @@ export default class UploadCsvRequestModal extends LightningElement {
 	async submitClickHandler() {
 		let applicationId = '';
 		this.resetErrors();
-		const dd = {uploadedFile: this.uploadedFile,editData: this.editData,recordsForUpload: this.recordsForUpload};
-		  console.log('***this.recordsForUpload ==> '+this.recordsForUpload);
-		  const isValid = this.validate();
-		  if (!isValid) { return; }
-			const data = Object.assign({}, this.editData, { base64: this.uploadedFile.base64});
-			this.isLoading = true; 
-		  
-			return uploadCsvRequestService.getApplicationId(data)
-			.then((appId) => {
-			  applicationId = appId;
-			  return uploadCsvRequestService.uploadFile(data, applicationId);
-			})
-			.then(() => {
-			  this.chunkFunc(this.recordsForUpload,data, applicationId, 0, 0);
-			})
+		const dd = {uploadedFile: this.uploadedFile, editData: this.editData, recordsForUpload: this.recordsForUpload};
+		console.log('***this.recordsForUpload ==> ' + this.recordsForUpload);
+		const isValid = this.validate();
+		if (!isValid) { return; }
+		// Add signatureStatus to each record before sending to Apex
+		this.recordsForUpload.forEach(record => {
+				record.signatureStatus = this.signatureStatus;
+		});
+
+		const data = Object.assign({}, this.editData, { base64: this.uploadedFile.base64, signatureStatus: this.signatureStatus });
+		this.isLoading = true; 
+		console.log('Submitting data:', data);
+
+		return uploadCsvRequestService.getApplicationId(data)
+				.then((appId) => {
+						applicationId = appId;
+						return uploadCsvRequestService.uploadFile(data, applicationId);
+				})
+				.then(() => {
+						this.chunkFunc(this.recordsForUpload, data, applicationId, 0, 0);
+				});
 	}
 	
 	counter = 0;
@@ -232,12 +240,15 @@ export default class UploadCsvRequestModal extends LightningElement {
 		// if(formFieldNames.requestType)
 		if ((fieldData.requestType == 'information' || fieldData.requestType == 'mobility') && this.isAuthorizedSignature) { //&& this.hasSettlements
 			this.requierdChecked = true;
+			this.requiredEndDealChecked = false;
 			this.requiredSignature = false;
 		} else if (fieldData.requestType == 'endDeal' && this.isAuthorizedSignature) {
 			this.requierdChecked = false;
+			this.requiredEndDealChecked = true;
 			this.requiredSignature = true;
 		}else if(!this.isAuthorizedSignature){
 			this.requierdChecked = false;
+			this.requiredEndDealChecked = false;
 			this.requiredSignature = false;
 		}
 		this.editData = Object.assign(this.editData, fieldData);
@@ -314,18 +325,10 @@ export default class UploadCsvRequestModal extends LightningElement {
 			this.isChecked = false;
 		}
 	}
-	handleClickRadioButton(event) {
-	 this.signatureStatus = event.target.value;
-	 if (this.signatureStatus === 'true') {
-        this.isSignature = true;
-    } else if (this.signatureStatus === 'false') {
-        this.isSignature = true;
-    } else {
-        this.isSignature = false;
-    }
-		}
+	
 
-	requestTypeTitleChangeHandler() {
+
+    requestTypeTitleChangeHandler() {
 		this.resetRequestType();
 		this.resetSettlment();
 		this.resetUploadedData();
@@ -429,12 +432,13 @@ export default class UploadCsvRequestModal extends LightningElement {
 		return formFieldNames;
 	}
 
-	get isSubmitButtonDisabled() {
+	
+get isSubmitButtonDisabled() {
 		if (!this.isAuthorizedSignature && this.isLoading && !this.validate()) {
 			return false;
-		} else if (this.isAuthorizedSignature && ((this.requiredSignature && this.isSignature)||(this.requierdChecked && this.isChecked )) && this.isLoading && !this.validate()) {
+		} else if (this.isAuthorizedSignature && this.requierdChecked && this.isChecked && this.isLoading && !this.validate()) {
 			return false;
-		} else if ((this.requierdChecked && !this.isChecked )|| (this.requiredSignature && !this.isSignature)){
+		} else if (this.requierdChecked && !this.isChecked) {
 			return true;
 		}
 		return this.isLoading || !this.validate();

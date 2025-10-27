@@ -135,35 +135,28 @@
                   </div>
                 </div>
               </template>
-            </template>
-            
-            <template if:true={isAuthorizedSignature}>
-              <template if:true={requiredSignature}>
-                <div class="slds-form-element">
-                  <div class="slds-form-element__control">
-                    <lightning-formatted-rich-text value={labels.EndDealDeclarationText}></lightning-formatted-rich-text>
-                  <div class="slds-form-element__control">
-                      <span class="slds-radio">
-                          <input type="radio" id="declare" name="declaration" value="true" onchange={handleClickRadioButton}>
-                          <label class="slds-radio__label" for="declare">
-                              <span class="slds-radio_faux"></span>
-                              <span class="slds-form-element__label">מצהיר</span>
-                          </label>
-                      </span>
-                      <span class="slds-radio">
-                          <input type="radio" id="notdeclare" name="declaration" value="false" onchange={handleClickRadioButton}>
-                          <label class="slds-radio__label" for="notdeclare">
-                              <span class="slds-radio_faux"></span>
-                              <span class="slds-form-element__label">לא מצהיר</span>
-                          </label>
-                      </span>
-                  </div>
-                 </div>
-                </div>
-              </template>
-            </template>
-            
-            <template if:false={isLimitReached}>
+                          </template>
+                          <template if:true={isAuthorizedSignature}>
+                            <template if:true={requiredSignature}>
+                              <div class="slds-form-element">
+                                <div class="slds-form-element__control">
+                                  <lightning-formatted-rich-text value={labels.EndDealDeclarationText}></lightning-formatted-rich-text>
+                                   <div class="slds-checkbox">
+                                    <abbr class="slds-required" title="required">*</abbr>
+                                    <input type="checkbox" name="options" id="checkbox-unique-id-84" value="checkbox-unique-id-84" onchange={handleClickCheckbox}/>
+                                    <label class="slds-checkbox__label" for="checkbox-unique-id-84">
+                                      <span class="slds-checkbox_faux"></span>
+                                      <span class="slds-form-element__label">
+                                        <lightning-formatted-rich-text value={labels.checkboxText}></lightning-formatted-rich-text>
+                                      </span>
+                                    </label>
+                                  </div>
+                                </div>
+                              </div>
+                            </template>
+                        </template>
+
+         <template if:false={isLimitReached}>
               <div class="form-section">
                 <div class="form-section-title">
                   {labels.ApplicationDocument}

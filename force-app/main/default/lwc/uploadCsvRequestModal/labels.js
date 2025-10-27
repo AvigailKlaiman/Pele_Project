@@ -55,4 +55,4 @@ export const labels = {
   checkboxText,
   approveCheckboxText2,
   EndDealDeclarationText
-};
+ };

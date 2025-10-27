@@ -298,10 +298,7 @@ public without sharing class LCSupplierApplicationFormService {
                         cas.Requested_Mobility_Date__c = null;
                         cas.Mobility_Due_Customer_Exchange__c = true;
                     }
-                    if(this.requestType == 'endDeal'){
-                    cas.ED_Supplier_Decleration_Signed__c = (String) data.get('signatureStatus');
-                     system.debug('This ED_Supplier_Decleration_Signed__c ==> ' + cas.ED_Supplier_Decleration_Signed__c);
-        }
+       
                 }          
                 if(data.get(contractNumberFieldName) != null){
                     contractNumberByNewCaseMap.put((String.valueOf(data.get(contractNumberFieldName))).deleteWhitespace(), cas);
