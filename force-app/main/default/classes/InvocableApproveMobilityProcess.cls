@@ -28,7 +28,5 @@ public with sharing class InvocableApproveMobilityProcess {
     public class FlowInput {
         @InvocableVariable(label='Case List' description='Collection of Mobility Request Cases to process' required=false)
         public List<Case> CaseList;
-
-      
-    }
+   }  
 }

@@ -74,6 +74,6 @@ Test.startTest();
  InvocableApproveMobilityProcess.processCases(flowInputList);
  Test.stopTest();
  System.assertEquals('Approved', testCase[0].Status, 'Case status should be updated by the batch');
-}
+ }
 
 }
